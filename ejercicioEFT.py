@@ -24,14 +24,22 @@ def leer_opcion():
 def stock_categoria(categoria, dic_productos, dic_ventas):
     count = 0
     for key, value in dic_productos.items():
-        if value[1].lower)= == categoria.lower():
+        if value[1].lower() == categoria.lower():
             for key2, value2 in dic_ventas.items():
                 if key == key2:
                     count += value2[1]
     print(f"El stock disponible para {categoria} es: {count} unidades.")
 
-
-
+def busqueda_precio(precio_min, precio_max, dic_productos, dic_ventas):
+    lista_prod_precios = []
+    for key, value in dic_ventas.items():
+        if (value[0] >= precio_min and value[0] <= precio_max) and value[1] > 0:
+            lista_prod_precios.append(f"{dic_productos[key][0]}_{dic_productos[key][1]}_{key}")
+    if not lista_prod_precios:
+        print("No hay productos que esten en el rango de precios")
+    else:
+        for datos in lista_prod_precios:
+            print(f"{datos}")
 #codigo principal
 productos = {
     'P001': ['Capuccino Clásico', 'cafe', 'mediano', 'entera', False],
@@ -57,3 +65,20 @@ while opcion != 6:
     if opcion == 1:
         categoria = input("Ingrese la categoria a buscar: ")
         stock_categoria(categoria, productos, ventas)
+
+    elif opcion == 2:
+        while True:
+            try:
+                precio_min = int(input("Ingrese el precio minimo: "))
+                precio_max = int(input("Ingrese el precio maximo: "))
+                if precio_min < 0 or precio_max < 0:
+                    raise ValueError
+                if precio_min > precio_max:
+                    print("El precio minimo no puede ser mayor al precio maximo")
+                else:
+                    break
+            except ValueError:
+                print("Debe ingresar valores enteros.")
+            
+            
+        busqueda_precio(precio_min, precio_max, productos, ventas)
