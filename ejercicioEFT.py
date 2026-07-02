@@ -24,7 +24,7 @@ def leer_opcion():
 def stock_categoria(categoria, dic_productos, dic_ventas):
     count = 0
     for key, value in dic_productos.items():
-        if value[1] == categoria:
+        if value[1].lower)= == categoria.lower():
             for key2, value2 in dic_ventas.items():
                 if key == key2:
                     count += value2[1]
@@ -55,5 +55,5 @@ while opcion != 6:
     opcion = leer_opcion()
 
     if opcion == 1:
-        categoria = input("Ingrese la categoria a buscar")
+        categoria = input("Ingrese la categoria a buscar: ")
         stock_categoria(categoria, productos, ventas)
