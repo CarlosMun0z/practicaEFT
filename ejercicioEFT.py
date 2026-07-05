@@ -213,7 +213,7 @@ while opcion != 6:
                 else:
                     raise ValueError
             except ValueError:
-                print("Debe ingresar un numero mayo a cero.")
+                print("Debe ingresar un numero mayor a cero.")
         
         while True:
             try:
@@ -223,10 +223,10 @@ while opcion != 6:
                 else:
                     raise ValueError
             except ValueError:
-                print("Debe ingresar un numero mayo o igual a cero.")
+                print("Debe ingresar un numero mayor o igual a cero.")
         producto_agregado = agregar_producto(codigo_producto,nombre_producto,categoria,tamano,tipo_leche,es_temporada,precio_producto,stock_producto,productos, ventas)
         if producto_agregado:
-            print("Producto agregado")
+            print("Producto agregado.")
         else:
-            print("El codigo ya existe")
+            print("El codigo ya existe.")
             
